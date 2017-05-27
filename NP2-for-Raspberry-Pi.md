@@ -1,5 +1,5 @@
 Raspbian 上で動く PC-9801 エミュレータ [Neko Project II](http://www.yui.ne.jp/np2/) です。
-[Dispmanx バックエンドの SDL](https://github.com/vanfanel/SDL12-kms-dispmanx) を使うことを想定しています。
+[Dispmanx バックエンドの SDL](https://github.com/vanfanel/SDL-1.2.15-raspberrypi) を使うことを想定しています。
 
 NP2 の SDL 版をベースに、以下のような変更を加えています。
 * ARM アセンブリコードの組み込み（i286a コア、wince/arm 以下のルーチン）
@@ -7,27 +7,21 @@ NP2 の SDL 版をベースに、以下のような変更を加えています�
 * 日本語キーボード対応
 
 ## ビルド方法
-1. ファームウェアの更新
-
-   2013-11-07 以降のバージョンが必要です（たぶん）。
-
-        $ sudo apt-get install rpi-update
-        $ sudo rpi-update
-
-2. SDL12-kms-dispmanx のインストール
+1. SDL-1.2.15-raspberrypi のインストール
 
         $ sudo apt-get install libasound2-dev
-        $ git clone -b np2pi https://github.com/irori/SDL12-kms-dispmanx.git
-        $ cd SDL12-kms-dispmanx
-        $ ./MAC_ConfigureDISPMANX.sh
+        $ git clone https://github.com/vanfanel/SDL-1.2.15-raspberrypi.git
+        $ cd SDL-1.2.15-raspberrypi
+        $ if [ `uname -m` = armv6l ]; then ./MAC_ConfigureSDL12-rpi1.sh; else ./MAC_ConfigureSDL12-rpi2.sh; fi
         $ make && sudo make install
 
 3. SDL_ttf のインストール
 
-        $ wget http://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.11.tar.gz
+        $ wget https://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.11.tar.gz
         $ tar xzf SDL_ttf-2.0.11.tar.gz
         $ cd SDL_ttf-2.0.11
         $ ./configure && make && sudo make install
+        $ sudo /sbin/ldconfig
 
 4. np2pi のコンパイル
 
